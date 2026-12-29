@@ -90,6 +90,15 @@ function parseRow(row, text) {
         label: key
       };
     }
+        if (/^[2-9tjqka]hc$/.test(key)) {
+      return {
+        category: HAND_RANK["high card"],
+        kicker: 0,
+        tiebreak: cardValue(key[0]),
+        royalty: 0,
+        label: key
+      };
+    }
     return { category: HAND_RANK["high card"], kicker: 0, tiebreak: 0, royalty: 0, label: "high card" };
   }
 
@@ -184,7 +193,16 @@ function parseRow(row, text) {
       label: key
     };
   }
-
+ // High card: <rank>hc  e.g. ahc, khc, qhc
+  if (/^[2-9tjqka]hc$/.test(key)) {
+    return {
+      category: HAND_RANK["high card"],
+      kicker: 0,
+      tiebreak: cardValue(key[0]),
+      royalty: 0,
+      label: key
+    };
+  }
   // Royal flush
   if (key === "royal" || key === "royal flush") {
     return {
@@ -195,6 +213,7 @@ function parseRow(row, text) {
       label: key
     };
   }
+ 
 
   // Plain-name fallback (full house, flush, straight, two pair, pair, three, quads,
   // straight flush) — these work but tie with each other
