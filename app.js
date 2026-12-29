@@ -24,6 +24,7 @@ let history = JSON.parse(localStorage.getItem("ofc-history") || "[]");
 
 // Load saved totals, or start at zero for each player
 let totals = JSON.parse(localStorage.getItem("ofc-totals") || "[0,0,0,0]");
+let busted = [false, false, false, false];
 // When the page loads, fill in any previously saved names
 const saved = JSON.parse(localStorage.getItem("ofc-names") || "null");
 if (saved) {
@@ -249,8 +250,14 @@ function settle(players) {
       const aFoul = fouls[i], bFoul = fouls[j];
 
       if (aFoul && bFoul) continue;
-      if (aFoul) { net[j] += 6; net[i] -= 6; continue; }
-      if (bFoul) { net[i] += 6; net[j] -= 6; continue; }
+            if (aFoul) {
+        const pay = 6 + royalties[j];
+        net[j] += pay; net[i] -= pay; continue;
+      }
+      if (bFoul) {
+        const pay = 6 + royalties[i];
+        net[i] += pay; net[j] -= pay; continue;
+      }
 
       let aWins = 0, bWins = 0;
       ["front", "middle", "back"].forEach(function (row) {
@@ -292,7 +299,10 @@ saveBtn.addEventListener("click", function () {
   labelP4.textContent = data.p4 || "Player 4";
   alert("Saved!");
     updateVisibleHands();
-});
+
+    
+  });
+
 const calcBtn = document.getElementById("calc-btn");
 
 //start of calculate handler
@@ -304,12 +314,19 @@ calcBtn.addEventListener("click", function () {
     // Only include players who entered at least one row
   const active = [];
   fronts.forEach(function (box, i) {
-    if (box.value.trim() || middles[i].value.trim() || backs[i].value.trim()) {
+    if (busted[i] || box.value.trim() || middles[i].value.trim() || backs[i].value.trim()) {
       active.push(i);
     }
   });
 
-  const players = active.map(function (i) {
+   const players = active.map(function (i) {
+    if (busted[i]) {
+      return {
+        front: parseRow("front", "aa"),
+        middle: parseRow("middle", "hc"),
+        back: parseRow("back", "hc")
+      };
+    }
     return {
       front: parseRow("front", fronts[i].value),
       middle: parseRow("middle", middles[i].value),
@@ -458,3 +475,15 @@ function updateVisibleHands() {
   });
 }
 updateVisibleHands();
+document.querySelectorAll(".bust-btn").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    const idx = Number(btn.getAttribute("data-player")) - 1;
+    busted[idx] = !busted[idx];
+    btn.textContent = busted[idx] ? "Busted" : "Bust";
+    const seat = document.getElementById("hand-p" + (idx + 1));
+    seat.querySelectorAll("input").forEach(function (input) {
+      input.disabled = busted[idx];
+      input.style.opacity = busted[idx] ? "0.4" : "1";
+    });
+  });
+});
