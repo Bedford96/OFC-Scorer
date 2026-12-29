@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>OFC Scorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>OFC Scorer</h1>
+  <p>
+    Theme:
+    <select id="theme-select">
+      <option value="casino">Casino Green</option>
+      <option value="midnight">Midnight</option>
+      <option value="paper">Paper</option>
+    </select>
+  </p>
+
+  <p>
+    Player 1: <input id="p1-name" placeholder="Player 1 name">
+  </p>
+  <p>
+    Player 2: <input id="p2-name" placeholder="Player 2 name">
+  </p>
+    <p>
+    Player 3: <input id="p3-name" placeholder="Player 3 name">
+  </p>
+  <p>
+    Player 4: <input id="p4-name" placeholder="Player 4 name">
+  </p>
+  <p>
+    <button id="save-names">Save names</button>
+  </p>
+  <hr>
+
+    <h2>Hand Entry</h2>
+  <div id="table-area">
+    <div id="oval"></div>
+
+    <div class="seat seat-1" id="hand-p1">
+      <h3 id="label-p1">Player 1</h3>
+      <input class="front" data-player="1" placeholder="Front">
+      <input class="middle" data-player="1" placeholder="Middle">
+      <input class="back" data-player="1" placeholder="Back">
+    </div>
+
+    <div class="seat seat-2" id="hand-p2">
+      <h3 id="label-p2">Player 2</h3>
+      <input class="front" data-player="2" placeholder="Front">
+      <input class="middle" data-player="2" placeholder="Middle">
+      <input class="back" data-player="2" placeholder="Back">
+    </div>
+
+    <div class="seat seat-3" id="hand-p3">
+      <h3 id="label-p3">Player 3</h3>
+      <input class="front" data-player="3" placeholder="Front">
+      <input class="middle" data-player="3" placeholder="Middle">
+      <input class="back" data-player="3" placeholder="Back">
+    </div>
+
+    <div class="seat seat-4" id="hand-p4">
+      <h3 id="label-p4">Player 4</h3>
+      <input class="front" data-player="4" placeholder="Front">
+      <input class="middle" data-player="4" placeholder="Middle">
+      <input class="back" data-player="4" placeholder="Back">
+    </div>
+  </div>
+
+  <p>
+    <button id="calc-btn">Calculate</button>
+  </p>
+    <section id="results">
+    <h2>This Hand</h2>
+    <div id="hand-scores"></div>
+    <h2>Totals</h2>
+    <div id="total-scores"></div>
+    <p>
+      <button id="reset-totals">Reset totals</button>
+    </p>
+  </section>
+    <section id="history-section">
+    <h2>History</h2>
+    <p>
+      <button id="toggle-history">Show history</button>
+      <button id="export-csv">Export CSV</button>
+    </p>
+    <div id="history-list" style="display:none;"></div>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
